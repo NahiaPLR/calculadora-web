@@ -1,0 +1,134 @@
+/* Reset bàsic */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body centrat i fons vibrant */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff7eb3, #ff758c, #ff9472, #ffbe76);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Títol d’un sol color */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+/* Inputs */
+input {
+    width: 320px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.2rem;
+    text-align: right;
+    background-color: rgba(255,255,255,0.15);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    margin-bottom: 10px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2) inset;
+}
+
+#formula {
+    opacity: 0.7;
+    font-size: 1rem;
+}
+
+#resultat {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* Grid de botons */
+div:nth-of-type(n+3) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Botons base amb gradient */
+button {
+    padding: 18px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    color: white;
+    background: linear-gradient(145deg, #6a11cb, #2575fc);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover animat */
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Colors especials */
+button[data-value="C"] { background: linear-gradient(145deg, #ff4d4d, #ff6666);}
+button[data-value="<"] { background: linear-gradient(145deg, #5a5a8a, #7373b3);}
+button[data-value="("],
+button[data-value=")"] { background: linear-gradient(145deg, #4db8ff, #66ccff);}
+button[data-value="+"] { background: linear-gradient(145deg, #ff8c42, #ffaa63);}
+button[data-value="-"],
+button[data-value="*"],
+button[data-value="/"] { background: linear-gradient(145deg, #ff8c42, #ffaa63); }
+
+/* Hover colors especials */
+button[data-value="C"]:hover { background: linear-gradient(145deg, #ff6666, #ff8080);}
+button[data-value="<"]:hover { background: linear-gradient(145deg, #7373b3, #8a8ae0);}
+button[data-value="("]:hover,
+button[data-value=")"]:hover { background: linear-gradient(145deg, #66ccff, #85d7ff);}
+button[data-value="+"]:hover,
+button[data-value="-"]:hover,
+button[data-value="*"]:hover,
+button[data-value="/"]:hover { background: linear-gradient(145deg, #ffa763, #ffc18e); }
+
+/* Última fila: 0 ocupa 3 columnes, + ocupa 1 */
+div:nth-of-type(7) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+div:nth-of-type(7) button[data-value="0"] { grid-column: span 3; }
+div:nth-of-type(7) button[data-value="+"] { grid-column: span 1; }
+
+/* Animació de click: canvi de color fort amb animació completa */
+button:active {
+    animation: clickEffect 0.3s forwards;
+}
+
+@keyframes clickEffect {
+    0% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+    50% {
+        filter: brightness(1.6);
+        transform: scale(0.95);
+    }
+    100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+}
+
+
